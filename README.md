@@ -53,6 +53,15 @@ More role emails follow the same pattern (`hr@`, `finance@`, `radiology@`, …).
 |---------|---------|
 | `npm run dev` | Local demo server |
 | `npm run build` | Production build |
+| `npm start` | Serve `dist/` on Azure's `PORT` |
 | `npm run preview` | Preview production build |
 | `npm test` | Unit tests |
 | `npm run lint` | ESLint |
+
+## Azure App Service
+
+The GitHub workflow `.github/workflows/main_fnph-aro(test).yml` installs, builds, and deploys the `test` slot of the `fnph-aro` App Service.
+
+Azure starts the site with `npm start`. That runs `scripts/start-azure.cjs`, which listens on `0.0.0.0` and `PORT` (or `WEBSITES_PORT`, otherwise `8080`) and serves the Vite `dist` folder. Routes such as `/login` fall back to `index.html`.
+
+`npm install` builds the app when `dist/index.html` is missing, including when App Service installs dependencies on the server. Vite, the React plugin, Tailwind, PostCSS, and Autoprefixer are runtime dependencies so that install can still compile the site when development packages are omitted. Node 20 or newer is required.

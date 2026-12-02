@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-02
+
+- Azure App Service can start this frontend. `npm start` serves the Vite build on the port Azure assigns, and client-side routes resolve to the app shell. A fresh install builds `dist` when it is missing, including on the App Service.
+
 ## 2026-11-05
 
 - Doctor clinical pages now use dummy data stored in this browser. Every imaging scan in the consultation popup has a catalog price. Documentation, the note timeline, emergency, messages, certificates, notifications, analytics, and discharge drafts show rows and can be updated without a server. Certificate types include sick leave, fitness for work, excuse from duty, medical report, referral letter, admission recommendation, a confidential report, and a follow-up certificate.
